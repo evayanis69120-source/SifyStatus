@@ -1,66 +1,195 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SifyStatus - Official</title>
+<meta name="theme-color" content="#090812">
+<meta name="description" content="SifyStatus : personnalise et gère tes activités et profils Discord depuis une application Windows moderne.">
+<title>SifyStatus — Tes statuts, ton style.</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{height:75px;padding:0 9%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #222}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#999}
-nav a{color:#aaa;text-decoration:none;margin-left:25px}
-.hero{text-align:center;padding:120px 20px 100px;background:radial-gradient(ellipse at top,#252525,#090909 65%)}
-.tag{color:#aaa;border:1px solid #444;border-radius:30px;padding:9px 16px;font-size:13px}
-h1{font-size:65px;margin:35px 0 15px}
-h1 span{color:#aaa}
-p{color:#aaa;line-height:1.7}
-.hero p{max-width:550px;margin:0 auto 30px}
-.btn{display:inline-block;background:white;color:black;padding:15px 25px;border-radius:9px;text-decoration:none;font-weight:bold;margin:8px}
-.secondary{background:#222;color:white;border:1px solid #444}
-section{padding:70px 10%;text-align:center}
-.cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:35px}
-.card{background:#151515;border:1px solid #292929;border-radius:15px;padding:25px;width:260px;text-align:left}
-.card p{font-size:14px}
-footer{text-align:center;padding:30px;border-top:1px solid #222;color:#777}
-@media(max-width:600px){h1{font-size:42px}nav{display:none}}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;background:#090812;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+}
+header{
+ height:75px;padding:0 8%;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid #242037;
+ position:sticky;top:0;background:#090812eF;
+ backdrop-filter:blur(15px);z-index:10;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#9875ff}
+nav a{color:#aaa;text-decoration:none;margin-left:28px;font-size:14px}
+nav a:hover{color:white}
+.hero{
+ text-align:center;padding:115px 20px 85px;
+ background:radial-gradient(ellipse at 50% 0%,#38246c 0%,#17102b 35%,#090812 75%);
+}
+.tag{
+ display:inline-block;color:#c5b4ff;
+ border:1px solid #6549a5;border-radius:30px;
+ padding:9px 17px;font-size:13px;
+ background:#251943;
+}
+h1{font-size:68px;letter-spacing:-3px;margin:30px 0 15px}
+h1 span{color:#a98aff}
+p{color:#aaa;line-height:1.8}
+.hero p{max-width:590px;margin:0 auto 30px;font-size:17px}
+.btn{
+ display:inline-block;background:#8961f5;color:white;
+ padding:15px 25px;border-radius:10px;
+ text-decoration:none;font-weight:bold;margin:8px;
+ transition:.2s;
+}
+.btn:hover{background:#a083ff;transform:translateY(-3px)}
+.secondary{background:#211a35;border:1px solid #49366e}
+section{padding:85px 9%;text-align:center}
+h2{font-size:36px;margin:0 0 12px}
+.subtitle{max-width:600px;margin:0 auto}
+.preview{
+ max-width:900px;margin:55px auto 0;
+ background:#151222;border:1px solid #49366e;
+ border-radius:18px;padding:12px;
+ box-shadow:0 20px 80px #6037ba25;
+}
+.preview img{width:100%;display:block;border-radius:10px}
+.placeholder{
+ min-height:350px;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ gap:15px;color:#a98aff;
+ background:linear-gradient(135deg,#171128,#21163b);
+ border-radius:10px;padding:25px;
+}
+.placeholder strong{font-size:24px}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;margin-top:45px;
+}
+.card{
+ background:linear-gradient(145deg,#191429,#100e19);
+ border:1px solid #302544;border-radius:16px;
+ padding:28px;text-align:left;transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#8961f5}
+.card .icon{font-size:30px}
+.card h3{margin:18px 0 8px}
+.card p{font-size:14px;margin-bottom:0}
+.download{
+ background:radial-gradient(ellipse at center,#28194a,#090812 70%);
+}
+.download-box{
+ max-width:650px;margin:35px auto 0;
+ border:1px solid #49366e;border-radius:18px;
+ padding:40px;background:#151022;
+}
+footer{
+ text-align:center;padding:30px;
+ border-top:1px solid #242037;color:#777;font-size:13px;
+}
+@media(max-width:700px){
+ header{padding:0 5%}
+ nav a{margin-left:12px;font-size:12px}
+ h1{font-size:43px;letter-spacing:-2px}
+ h2{font-size:29px}
+ section{padding:65px 6%}
+ .cards{grid-template-columns:1fr}
+ .preview .placeholder{min-height:230px}
+}
 </style>
 </head>
+
 <body>
 <header>
-<div class="logo">Sify<span>Status</span></div>
-<nav>
-<a href="#features">Fonctionnalités</a>
-<a href="#download">Téléchargement</a>
-</nav>
+ <div class="logo">Sify<span>Status</span></div>
+ <nav>
+  <a href="#features">Fonctionnalités</a>
+  <a href="#preview">Aperçu</a>
+  <a href="#download">Télécharger</a>
+ </nav>
 </header>
 
+<main>
 <div class="hero">
-<span class="tag">✦ L'expérience SifyStatus</span>
-<h1>Bienvenue sur <span>SifyStatus.</span></h1>
-<p>Découvre SifyStatus, ton espace de gestion de profil, d'activités et de bots dans une interface moderne.</p>
-<a class="btn" href="#download">Télécharger SifyStatus</a>
-<a class="btn secondary" href="#features">Découvrir</a>
+ <span class="tag">✦ L'expérience SifyStatus</span>
+ <h1>Tes statuts.<br><span>Ton style.</span></h1>
+ <p>
+  Découvre SifyStatus, une application Windows
+  conçue pour personnaliser tes profils et gérer
+  les activités de tes comptes Discord.
+ </p>
+ <a class="btn" href="#download">Télécharger SifyStatus ↓</a>
+ <a class="btn secondary" href="#features">Découvrir</a>
 </div>
+
+<section id="preview">
+ <h2>Découvre l'application.</h2>
+ <p class="subtitle">
+  Une interface moderne, simple et pensée pour
+  personnaliser ton expérience.
+ </p>
+
+ <div class="preview">
+  <!-- Remplace ce bloc par une capture d'écran :
+       ajoute ton image dans le dépôt sous le nom
+       application.png, puis remplace ce bloc par :
+       <img src="application.png" alt="Interface SifyStatus">
+  -->
+  <div class="placeholder">
+   <strong>SifyStatus</strong>
+   <span>Ton application, ton univers.</span>
+   <span>📸 Aperçu de l'application à ajouter ici</span>
+  </div>
+ </div>
+</section>
 
 <section id="features">
-<h2>Tout au même endroit.</h2>
-<p>Une expérience pensée pour réunir tes outils.</p>
-<div class="cards">
-<div class="card"><h3>👤 Profils</h3><p>Personnalise ton profil et tes informations.</p></div>
-<div class="card"><h3>⚡ Activités</h3><p>Retrouve tes activités et intégrations.</p></div>
-<div class="card"><h3>🤖 Bots</h3><p>Gère tes projets de bots.</p></div>
-</div>
+ <h2>Tout pour tes statuts.</h2>
+ <p class="subtitle">
+  Les fonctionnalités principales de SifyStatus.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="icon">⚡</div>
+   <h3>Activités Discord</h3>
+   <p>Personnalise les activités affichées sur Discord avec les intégrations disponibles.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">👤</div>
+   <h3>Gestion des profils</h3>
+   <p>Retrouve tes profils et personnalise les informations enregistrées dans SifyStatus.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🎨</div>
+   <h3>Personnalisation</h3>
+   <p>Personnalise ton nom d'affichage, ta bio, ton avatar et ta bannière dans l'application.</p>
+  </div>
+ </div>
 </section>
 
-<section id="download">
-<h2>Télécharge SifyStatus.</h2>
-<p>Retrouve l'application Windows sur ton ordinateur.</p>
-<a class="btn" href="#">Télécharger pour Windows</a>
-<p>Le lien de téléchargement sera ajouté après publication du logiciel.</p>
-</section>
+<section class="download" id="download">
+ <div class="download-box">
+  <span class="tag">Disponible sur Windows</span>
+  <h2 style="margin-top:22px">Prêt à découvrir SifyStatus ?</h2>
+  <p>Télécharge l'application et découvre toutes ses fonctionnalités.</p>
 
-<footer>© 2026 SifyStatus — Projet indépendant non affilié à Discord.</footer>
+  <!-- Remplace # par le lien de ta future version GitHub Release -->
+  <a class="btn" href="https://github.com/evayanis69120-source/SifyStatus/releases/latest">
+   Télécharger pour Windows ↓
+  </a>
+  <p style="font-size:12px">Le téléchargement sera disponible dès la publication de la première version.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ © 2026 SifyStatus — Projet indépendant non affilié à Discord.
+</footer>
 </body>
 </html>
